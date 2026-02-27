@@ -1,0 +1,4 @@
+include main.py
+include README.md
+include pyproject.toml
+recursive-include server *.py

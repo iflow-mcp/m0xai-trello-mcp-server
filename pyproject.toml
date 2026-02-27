@@ -1,10 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
-name = "trello-mcp"
+name = "iflow-mcp_m0xai-trello-mcp"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
     "httpx>=0.28.1",
     "mcp[cli]>=1.5.0",
 ]
+
+[project.scripts]
+trello-mcp = "main:start_claude_server"
+
+[tool.hatch.build.targets.wheel]
+packages = ["server"]
+only-include = ["server", "main.py"]
+
+[tool.hatch.build.targets.wheel.sources]
+"main.py" = "main.py"
